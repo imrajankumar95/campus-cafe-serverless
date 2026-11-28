@@ -83,9 +83,9 @@ A Jira-style view of every step needed to finish the project. Update the **Statu
 
 | ID | Task | Status | Done when |
 |---|---|---|---|
-| IAC-1 | Bicep: storage, table, queue | ⬜ | Deployed from laptop with `az deployment group create` |
-| IAC-2 | Bicep: Flex plan, Function App, managed identity, RBAC | ⬜ | App runs with no connection strings |
-| IAC-3 | Bicep: Log Analytics + App Insights | ⬜ | Function logs visible in App Insights |
+| IAC-1 | Bicep: storage, table, queue | ✅ | Deployed from laptop with `az deployment group create` to `rg-campus-cafe-iac` (Nov 28) |
+| IAC-2 | Bicep: Flex plan, Function App, managed identity, RBAC | ✅ | `func-campus-cafe-rkiac` runs with no connection strings: health 200, order 202 (Nov 28) |
+| IAC-3 | Bicep: Log Analytics + App Insights | 🔄 | Both deployed and linked; function logs in App Insights not yet checked |
 | IAC-4 | Bicep: import existing ACS resources | ⬜ | Re-deploy shows no changes to ACS |
 | IAC-5 | **Walking skeleton** | ⬜ | Real order in Azure → real email received |
 
