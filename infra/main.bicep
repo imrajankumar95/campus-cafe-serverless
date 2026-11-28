@@ -194,3 +194,56 @@ resource functionApp 'Microsoft.Web/sites@2024-04-01' = {
     deployContainer
   ]
 }
+
+@description('Where alert emails go. Passed at deploy time, never committed.')
+param alertEmail string
+
+resource actionGroup 'Microsoft.Insights/actionGroups@2023-01-01' = {
+  name: 'ag-campus-cafe-rkiac'
+  location: 'global'
+  properties: {
+    groupShortName: 'cafeiac'
+    enabled: true
+    emailReceivers: [
+      {
+        name: 'owner'
+        emailAddress: alertEmail
+        useCommonAlertSchema: true
+      }
+    ]
+  }
+}
+
+resource apiFailuresAlert 'Microsoft.Insights/metricAlerts@2018-03-01' = {
+  name: 'alert-api-failures-rkiac'
+  location: 'global'
+  properties: {
+    description: 'Function App returns 5 or more server errors (5xx) in 5 minutes'
+    severity: 2
+    enabled: true
+    scopes: [
+      appInsights.id
+    ]
+    evaluationFrequency: 'PT1M'
+    windowSize: 'PT5M'
+    criteria: {
+      'odata.type': 'Microsoft.Azure.Monitor.SingleResourceMultipleMetricCriteria'
+      allOf: [
+        {
+          name: 'failed-requests'
+          criterionType: 'StaticThresholdCriterion'
+          metricNamespace: 'microsoft.insights/components'
+          metricName: 'requests/failed'
+          operator: 'GreaterThanOrEqual'
+          threshold: 5
+          timeAggregation: 'Count'
+        }
+      ]
+    }
+    actions: [
+      {
+        actionGroupId: actionGroup.id
+      }
+    ]
+  }
+}

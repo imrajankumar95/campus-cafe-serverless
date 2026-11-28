@@ -85,9 +85,10 @@ A Jira-style view of every step needed to finish the project. Update the **Statu
 |---|---|---|---|
 | IAC-1 | Bicep: storage, table, queue | ✅ | Deployed from laptop with `az deployment group create` to `rg-campus-cafe-iac` (Nov 28) |
 | IAC-2 | Bicep: Flex plan, Function App, managed identity, RBAC | ✅ | `func-campus-cafe-rkiac` runs with no connection strings: health 200, order 202 (Nov 28) |
-| IAC-3 | Bicep: Log Analytics + App Insights | 🔄 | Both deployed and linked; function logs in App Insights not yet checked |
-| IAC-4 | Bicep: import existing ACS resources | ⬜ | Re-deploy shows no changes to ACS |
-| IAC-5 | **Walking skeleton** | ⬜ | Real order in Azure → real email received |
+| IAC-3 | Bicep: Log Analytics + App Insights | ✅ | Function requests (200/202) visible in App Insights, sent with Entra ID auth, no ingestion key (`evidence/sprint-2/iac-06`) |
+| IAC-4 | Bicep: action group + API-failures alert | ✅ | Deployed; alert email address passed as a parameter, never committed (`iac-05`). Re-run what-if shows no changes (`iac-01`) |
+| IAC-5 | **Walking skeleton from code** | ✅ | Empty RG → `az deployment group create` → code deployed → health 200, order 202, read 200 (`iac-02..04`); RG deleted after (Nov 28) |
+| ~~IAC-6~~ | ~~Logic App + ACS in Bicep~~ | — | Skipped (known limit): Logic App kept as exported `logicapp/notify-workflow.json` + import guide; email path proven in the main RG (`cld9-*`) |
 
 ## E6 · CI/CD (S2)
 
