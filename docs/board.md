@@ -10,7 +10,7 @@ A Jira-style view of every step needed to finish the project. Update the **Statu
 |---|---|---|---|
 | S0 Setup | Nov 3–10 | Account, repo, tools, email, frontend | ✅ Mostly done |
 | S1 Build | Nov 11–25 | Backend working locally, then in Azure with real email | ✅ Browser order → email works end to end in Azure (Nov 25) |
-| S2 Harden + release | Nov 16–20 | CI/CD, security, monitoring, tests, `v1.0.0` | 🔄 Security ✅, monitoring nearly done; IaC + CI/CD next |
+| S2 Harden + release | Nov 16–29 | CI/CD, security, monitoring, tests, `v1.0.0` | 🔄 Security ✅, IaC ✅, CI/CD ✅ (Nov 29), monitoring nearly done; release docs + `v1.0.0` next |
 | UAT | ~Nov 21 | Submit to professor for feedback | ⬜ |
 | S3 Iterate | Nov 22–Dec 12 | Feedback fixes, stretch items, demo video | ⬜ |
 
@@ -95,9 +95,9 @@ A Jira-style view of every step needed to finish the project. Update the **Statu
 | ID | Task | Status | Done when |
 |---|---|---|---|
 | CICD-1 | CI on every PR: tests, `bicep build` | ✅ | PR can't merge if CI fails: `test` (21 pytest) + `bicep` jobs required by the `main` ruleset (`evidence/sprint-2/cicd-01`, `cicd-02`) |
-| CICD-2 | OIDC login from GitHub to Azure | ⬜ | No secrets stored; workflow logs in |
-| CICD-3 | CD on merge: deploy Bicep + function code + frontend | ⬜ | Merge to `main` updates Azure |
-| CICD-4 | Smoke test after deploy | ⬜ | Pipeline fails if `/api/health` or submit fails |
+| CICD-2 | OIDC login from GitHub to Azure | ✅ | No password stored: user-assigned identity `id-campus-cafe-github` + federated credential (immutable subject, `main` only) + Website Contributor on the Function App only (`cicd-03..05`, login `cicd-07`) |
+| CICD-3 | CD on merge: deploy function code (frontend already via SWA workflow; Bicep deployed manually) | ✅ | Merge to `main` touching `src/**` runs `deploy.yml` and updates the Function App (`cicd-06`) |
+| CICD-4 | Smoke test after deploy | ✅ | Pipeline fails if `/api/health` isn't 200 or an unknown order isn't 404 (no POST, so no test orders or emails) (`cicd-06`) |
 
 ## E7 · Security (S2)
 
