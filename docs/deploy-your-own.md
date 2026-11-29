@@ -26,13 +26,16 @@ Read [`onboarding/00-start-here.md`](onboarding/00-start-here.md) first if you d
 
 Pick a **suffix** for your names: your initials plus 2 letters, lowercase, no dashes, e.g. `xyab`. Storage and Function App names must be unique across all of Azure.
 
-## 1. Make the Bicep yours
+## 1. Check the Bicep builds
 
-`infra/main.bicep` contains Rajan's names. In VS Code, open it and **find and replace** `rkiac` → your suffix (every resource name changes, e.g. `stcampuscaferkiac` → `stcampuscafexyab`).
+No file editing needed. `infra/main.bicep` takes two parameters:
 
-Leave the CORS URL (`https://mango-beach-...`) for now. You fix it in step 6 once your website exists.
+| Parameter | What | Default |
+|---|---|---|
+| `suffix` | Added to every resource name, e.g. `xyab` → `stcampuscafexyab`, `func-campus-cafe-xyab`. 2–8 characters, **lowercase letters and numbers only** (storage names allow nothing else) | `rkiac` (Rajan's) |
+| `frontendUrl` | Website URL the API allows (CORS) | Rajan's site. You set yours in step 6 |
 
-**Check:** `az bicep build --file infra/main.bicep` prints no errors. The storage name is ≤ 24 characters, lowercase letters and numbers only.
+**Check:** `az bicep build --file infra/main.bicep` prints nothing (and `echo $?` = `0`). Delete the generated `infra/main.json`.
 
 ## 2. Deploy the infrastructure
 
@@ -42,11 +45,12 @@ az account show --query name -o tsv          # is this the right subscription?
 
 az group create -n rg-campus-cafe-<suffix> -l canadacentral
 
-az deployment group what-if -g rg-campus-cafe-<suffix> -f infra/main.bicep -p alertEmail="you@example.com"
-az deployment group create  -g rg-campus-cafe-<suffix> -f infra/main.bicep -p alertEmail="you@example.com"
+az deployment group what-if -g rg-campus-cafe-<suffix> -f infra/main.bicep -p suffix=<suffix> alertEmail="you@example.com"
+az deployment group create  -g rg-campus-cafe-<suffix> -f infra/main.bicep -p suffix=<suffix> alertEmail="you@example.com"
 ```
 
 - `what-if` shows what *would* be created. Read it, then run `create`.
+- `suffix` must match the one you chose. If you forget it, you get Rajan's names and the deploy fails because they're taken.
 - `alertEmail` is where alert emails go. It's passed at deploy time and **never committed**.
 - Takes 3–5 min.
 
@@ -101,7 +105,7 @@ Follow **[`logicapp/README.md`](../logicapp/README.md)** (~20 min). It covers: c
 2. Build details: preset **Custom**, app location `/frontend`, API location *(empty)*, output location *(empty)*.
 3. Azure commits a workflow file to your fork and deploys. Wait for the Actions run to go green.
 4. Edit `frontend/config.js` → `apiBaseUrl: "https://<your API default domain>"` (no trailing slash). Commit to `main`, and the site redeploys.
-5. Allow your site to call the API: in `infra/main.bicep`, replace the CORS URL with your Static Web App URL → re-run the step 2 `create` command (or Function App → **CORS** in the portal).
+5. Allow your site to call the API: re-run the step 2 `create` command with one more parameter: `frontendUrl=https://<your-site>.azurestaticapps.net` (no trailing slash). Or set it in the portal: Function App → **CORS**.
 
 > Your `main` may have branch protection. Then make these changes through a PR.
 
@@ -160,9 +164,10 @@ GitHub logs in to Azure with a short-lived token: no password stored.
 |---|---|---|
 | `az login` → *Decryption failed* | Corrupted Azure CLI token cache (Windows) | Rename `~/.azure/msal_token_cache.bin` and `msal_http_cache.bin`, then log in again |
 | Deploy says *Succeeded* but nothing was created | File not saved | Save `main.bicep` (turn on Auto Save) and redeploy |
-| Storage name error on deploy | Name taken or > 24 chars | Pick a different suffix |
+| Storage name error on deploy | Name taken, or the suffix has dashes or capitals | Pick a different lowercase suffix (letters and numbers only) |
+| Deploy fails: names already exist | `-p suffix=` forgotten, so Rajan's default names were used | Add `-p suffix=<yours>` |
 | API `500` / `403` on storage after a fresh deploy | Role assignments not propagated yet | Wait 5 min, retry |
-| Browser order fails with a CORS error | API CORS still has Rajan's URL | Step 6.5 |
+| Browser order fails with a CORS error | API CORS still has Rajan's URL | Step 6.5 (`frontendUrl` parameter) |
 | Logic App run fails on *Parse JSON* | Queue message added in the portal with Base64 on | Untick *Encode the message body in Base64* |
 | GitHub login: `AADSTS70021 No matching federated identity record` | Subject mismatch (branch, repo or immutable IDs) | Recheck step 8.2; the workflow must run on `main` |
 | GitHub deploy: `AuthorizationFailed` | Missing role | Step 8.3: Website Contributor on the Function App |

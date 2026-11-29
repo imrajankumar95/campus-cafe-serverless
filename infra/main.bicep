@@ -1,7 +1,15 @@
 param location string = resourceGroup().location
 
+@description('Short lowercase suffix that makes names globally unique, e.g. your initials')
+@minLength(2)
+@maxLength(8)
+param suffix string = 'rkiac'
+
+@description('Static Web Apps URL allowed to call the API (CORS)')
+param frontendUrl string = 'https://mango-beach-0a485860f.5.azurestaticapps.net'
+
 resource storage 'Microsoft.Storage/storageAccounts@2023-05-01' = {
-  name: 'stcampuscaferkiac'
+  name: 'stcampuscafe${suffix}'
   location: location
   sku: {
     name: 'Standard_LRS'
@@ -41,7 +49,7 @@ resource poisonQueue 'Microsoft.Storage/storageAccounts/queueServices/queues@202
 }
 
 resource workspace 'Microsoft.OperationalInsights/workspaces@2023-09-01' = {
-  name: 'log-campus-cafe-rkiac'
+  name: 'log-campus-cafe-${suffix}'
   location: location
   properties: {
     sku: {
@@ -55,7 +63,7 @@ resource workspace 'Microsoft.OperationalInsights/workspaces@2023-09-01' = {
 }
 
 resource appInsights 'Microsoft.Insights/components@2020-02-02' = {
-  name: 'appi-campus-cafe-rkiac'
+  name: 'appi-campus-cafe-${suffix}'
   location: location
   kind: 'web'
   properties: {
@@ -65,7 +73,7 @@ resource appInsights 'Microsoft.Insights/components@2020-02-02' = {
 }
 
 resource identity 'Microsoft.ManagedIdentity/userAssignedIdentities@2023-01-31' = {
-  name: 'id-campus-cafe-rkiac'
+  name: 'id-campus-cafe-${suffix}'
   location: location
 }
 
@@ -120,7 +128,7 @@ resource deployContainer 'Microsoft.Storage/storageAccounts/blobServices/contain
 }
 
 resource plan 'Microsoft.Web/serverfarms@2024-04-01' = {
-  name: 'asp-campus-cafe-rkiac'
+  name: 'asp-campus-cafe-${suffix}'
   location: location
   kind: 'functionapp'
   sku: {
@@ -133,7 +141,7 @@ resource plan 'Microsoft.Web/serverfarms@2024-04-01' = {
 }
 
 resource functionApp 'Microsoft.Web/sites@2024-04-01' = {
-  name: 'func-campus-cafe-rkiac'
+  name: 'func-campus-cafe-${suffix}'
   location: location
   kind: 'functionapp,linux'
   identity: {
@@ -169,7 +177,7 @@ resource functionApp 'Microsoft.Web/sites@2024-04-01' = {
       minTlsVersion: '1.2'
       cors: {
         allowedOrigins: [
-          'https://mango-beach-0a485860f.5.azurestaticapps.net'
+          frontendUrl
         ]
         supportCredentials: false
       }
@@ -199,7 +207,7 @@ resource functionApp 'Microsoft.Web/sites@2024-04-01' = {
 param alertEmail string
 
 resource actionGroup 'Microsoft.Insights/actionGroups@2023-01-01' = {
-  name: 'ag-campus-cafe-rkiac'
+  name: 'ag-campus-cafe-${suffix}'
   location: 'global'
   properties: {
     groupShortName: 'cafeiac'
@@ -215,7 +223,7 @@ resource actionGroup 'Microsoft.Insights/actionGroups@2023-01-01' = {
 }
 
 resource apiFailuresAlert 'Microsoft.Insights/metricAlerts@2018-03-01' = {
-  name: 'alert-api-failures-rkiac'
+  name: 'alert-api-failures-${suffix}'
   location: 'global'
   properties: {
     description: 'Function App returns 5 or more server errors (5xx) in 5 minutes'

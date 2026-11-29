@@ -111,20 +111,10 @@ pip install -r requirements-dev.txt
 python -m pytest -q                                      # 21 passed
 ```
 
-Then start Azurite (VS Code: *Azurite: Start*). Create `src/local.settings.json` (git-ignored, never commit it):
-
-```json
-{
-  "IsEncrypted": false,
-  "Values": {
-    "FUNCTIONS_WORKER_RUNTIME": "python",
-    "AzureWebJobsStorage": "UseDevelopmentStorage=true",
-    "OrdersStorage": "UseDevelopmentStorage=true"
-  }
-}
-```
+Then start Azurite (VS Code: *Azurite: Start*) and create your local settings from the template. `local.settings.json` is git-ignored, so never commit it:
 
 ```bash
+cp local.settings.example.json local.settings.json   # Azurite values, no secrets
 func start
 curl http://localhost:7071/api/health      # {"status": "ok", "version": "1.0.0"}
 ```
@@ -135,7 +125,7 @@ Create the `orders` table and the `notify` queue in Azurite first (VS Code Azure
 
 Step-by-step guide for your own Azure subscription (~90 min): **[`docs/deploy-your-own.md`](docs/deploy-your-own.md)**
 
-In short: resource group → `az deployment group create -f infra/main.bicep` → deploy code → email service + Logic App import → Static Web App → (optional) CI/CD with OIDC.
+In short: resource group → `az deployment group create -f infra/main.bicep -p suffix=<yours>` → deploy code → email service + Logic App import → Static Web App → (optional) CI/CD with OIDC.
 
 ## Evidence
 
