@@ -74,7 +74,7 @@ A Jira-style view of every step needed to finish the project. Update the **Statu
 | CLD-5 | App settings: identity-based storage connection (no keys) | ✅ | `OrdersStorage__queueServiceUri` / `__tableServiceUri` / `__credential` / `__clientId`; no connection strings (`EMAIL_SENDER` not needed: the Logic App sends email) |
 | CLD-6 | Deploy function code (VS Code Azure panel → Deploy) | ✅ | 4 functions live; real order saved in Azure table (Nov 19) |
 | CLD-7 | **Logic App email workflow** (designer UI): queue trigger → read order → ACS send email | ✅ | Email arrives for Accepted, Preparing, Ready; Collected skipped; failing messages move to `notify-poison` after 5 tries (evidence `evidence/sprint-1/cld7-*`) |
-| CLD-8 | Static Web Apps hosts `frontend/` via GitHub Actions (GitHub OIDC, no stored token) | ✅ | Live at https://mango-beach-0a485860f.5.azurestaticapps.net; Actions run green |
+| CLD-8 | Static Web Apps hosts `frontend/` via GitHub Actions (SWA deploy token stored as a GitHub secret, created by Azure) | ✅ | Live at https://mango-beach-0a485860f.5.azurestaticapps.net; Actions run green |
 | CLD-8b | CORS on Function App allows only the Static Web Apps URL | ✅ | Order placed from the public URL (Nov 25) |
 | CLD-9 | **Walking skeleton in Azure** | ✅ | Browser order → table row → queue → Logic App → email (Nov 25, evidence `cld9-*`) |
 | CLD-10 | Storage: disable shared-key access once everything uses identity | ✅ | App still works with keys off (browser order → email, Nov 25) |
@@ -120,7 +120,7 @@ A Jira-style view of every step needed to finish the project. Update the **Statu
 | ID | Task | Status | Done when |
 |---|---|---|---|
 | REL-1 | Test matrix run end to end | ⬜ | All scenarios pass; screenshots saved |
-| REL-2 | README with architecture, setup, screenshots | ⬜ | A stranger could run it from the README |
+| REL-2 | README with architecture, setup, screenshots | ✅ | A stranger could run it from the README: README + `docs/deploy-your-own.md` (10 steps, checks, troubleshooting) |
 | REL-3 | Runbooks (poison replay, add staff key, redeploy) | ⬜ | Files in `docs/runbooks/` |
 | REL-4 | Tag `v1.0.0` + GitHub Release | ⬜ | Release page exists |
 | REL-5 | Submit to professor | ⬜ | Submitted; feedback logged as issues |
