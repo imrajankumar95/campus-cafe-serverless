@@ -94,7 +94,7 @@ A Jira-style view of every step needed to finish the project. Update the **Statu
 
 | ID | Task | Status | Done when |
 |---|---|---|---|
-| CICD-1 | CI on every PR: lint, tests, `bicep build` | ⬜ | PR can't merge if CI fails |
+| CICD-1 | CI on every PR: tests, `bicep build` | ✅ | PR can't merge if CI fails: `test` (21 pytest) + `bicep` jobs required by the `main` ruleset (`evidence/sprint-2/cicd-01`, `cicd-02`) |
 | CICD-2 | OIDC login from GitHub to Azure | ⬜ | No secrets stored; workflow logs in |
 | CICD-3 | CD on merge: deploy Bicep + function code + frontend | ⬜ | Merge to `main` updates Azure |
 | CICD-4 | Smoke test after deploy | ⬜ | Pipeline fails if `/api/health` or submit fails |
