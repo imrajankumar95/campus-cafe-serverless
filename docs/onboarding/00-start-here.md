@@ -47,13 +47,20 @@ You can read everything in the **GitHub website**. You do not need VS Code to fo
 - Big design decisions are written down: [docs/adr/](../adr/).
 - The API rules everyone follows: [docs/api.md](../api.md).
 
-## Status (Nov 18, 2026)
+## Status (Nov 30, 2026)
 
-| Done | In progress | Next |
-|---|---|---|
-| Frontend live on Static Web Apps | Email Logic App (retests) | Staff "update status" API |
-| Storage, monitoring, Function App | | App settings + CORS in Azure |
-| Submit order + get status APIs | | End-to-end test in Azure |
-| First real email sent from Azure | | Bicep (infrastructure as code), CI/CD |
+| Done | Next |
+|---|---|
+| Browser order → email, end to end in Azure (4 APIs + Logic App) | End-to-end test matrix (REL-1) |
+| Keyless: managed identities, storage shared keys off, CORS locked | Tag `v1.0.0` + GitHub Release |
+| Bicep builds the core stack in an empty resource group | Submit to professor |
+| CI on every PR + deploy and smoke test on merge (OIDC) | Demo video + teardown (due Dec 12) |
+| Monitoring: App Insights, Log Analytics, workbook, 3 alerts | |
+| Docs: README, deploy guide, runbooks, ADRs | |
 
 Full list: [docs/board.md](../board.md).
+
+## Want to build it yourself or run it?
+
+- Build it in your own subscription: [docs/deploy-your-own.md](../deploy-your-own.md) (~90 min, every step has a check).
+- Day-to-day jobs (replay failed emails, staff keys, redeploy, shutdown): [docs/runbooks/](../runbooks/README.md).

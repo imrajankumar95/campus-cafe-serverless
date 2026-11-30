@@ -70,9 +70,9 @@ Traced live in Log Analytics: function log → Logic App steps → email in ~2.5
 |---|---|---|
 | Platform features over code (bindings, Logic App, RBAC) | Cloud project: Azure does the work, Python stays small | [ADR-0001](docs/adr/0001-cloud-first-design.md) |
 | Email in a Logic App, not a function | Built-in retries + poison queue + run history; no email SDK or secrets | ADR-0001 |
-| Append-only status rows | Output bindings can only insert, so history comes free | [`docs/api.md`](docs/api.md) |
-| Queue carries IDs only, never email | Personal data stays in one place (the table) | [`docs/api.md`](docs/api.md) |
-| Logic App kept as exported JSON, not Bicep | Time-boxed; import guide instead | [`logicapp/README.md`](logicapp/README.md) |
+| Append-only status rows | Output bindings can only insert, so history comes free | [ADR-0002](docs/adr/0002-hybrid-build-append-only-status.md) |
+| Queue carries IDs only, never email | Personal data stays in one place (the table) | ADR-0002 |
+| Logic App kept as exported JSON, not Bicep | Time-boxed; import guide instead | ADR-0002, [`logicapp/README.md`](logicapp/README.md) |
 
 ## Security
 

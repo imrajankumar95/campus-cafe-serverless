@@ -40,7 +40,7 @@ A Jira-style view of every step needed to finish the project. Update the **Statu
 | REPO-3 | Merge settings (squash only, auto-delete branches) | 🔄 | Settings → General saved |
 | REPO-4 | Ruleset on `main` (PR + 1 approval) | ✅ | Direct push to `main` is rejected (proved: it blocked Azure's direct workflow commit, 409) |
 | REPO-5 | Invite 4 teammates | 🔄 | 4 collaborators accepted |
-| REPO-6 | Decision records (ADRs) | ⬜ | 4 files in `docs/adr/` |
+| REPO-6 | Decision records (ADRs) | ✅ | `docs/adr/` 0001 cloud-first design, 0002 hybrid build + append-only status + Logic App outside Bicep (target cut from 4 to 2: the other decisions are covered inside these) |
 | REPO-7 | API contract | 🔄 | `docs/api.md` merged |
 
 ## E3 · Frontend
