@@ -121,7 +121,7 @@ A Jira-style view of every step needed to finish the project. Update the **Statu
 |---|---|---|---|
 | REL-1 | Test matrix run end to end | ⬜ | All scenarios pass; screenshots saved |
 | REL-2 | README with architecture, setup, screenshots | ✅ | A stranger could run it from the README: README + `docs/deploy-your-own.md` (10 steps, checks, troubleshooting) |
-| REL-3 | Runbooks (poison replay, add staff key, redeploy) | ⬜ | Files in `docs/runbooks/` |
+| REL-3 | Runbooks (poison replay, add staff key, redeploy) | ✅ | 4 runbooks in `docs/runbooks/`: poison replay, staff keys, redeploy + rollback, shutdown + startup. Each ends with a check |
 | REL-4 | Tag `v1.0.0` + GitHub Release | ⬜ | Release page exists |
 | REL-5 | Submit to professor | ⬜ | Submitted; feedback logged as issues |
 
