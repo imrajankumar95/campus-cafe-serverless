@@ -10,7 +10,7 @@ A Jira-style view of every step needed to finish the project. Update the **Statu
 |---|---|---|---|
 | S0 Setup | Nov 3–10 | Account, repo, tools, email, frontend | ✅ Mostly done |
 | S1 Build | Nov 11–25 | Backend working locally, then in Azure with real email | ✅ Browser order → email works end to end in Azure (Nov 25) |
-| S2 Harden + release | Nov 16–29 | CI/CD, security, monitoring, tests, `v1.0.0` | 🔄 Security ✅, IaC ✅, CI/CD ✅ (Nov 29), monitoring nearly done; release docs + `v1.0.0` next |
+| S2 Harden + release | Nov 16–29 | CI/CD, security, monitoring, tests, `v1.0.0` | ✅ Security, IaC, CI/CD (Nov 29), runbooks, ADR-0002, test matrix all passed (Dec 1); `v1.0.0` tagged |
 | UAT | ~Nov 21 | Submit to professor for feedback | ⬜ |
 | S3 Iterate | Nov 22–Dec 12 | Feedback fixes, stretch items, demo video | ⬜ |
 
@@ -119,10 +119,10 @@ A Jira-style view of every step needed to finish the project. Update the **Statu
 
 | ID | Task | Status | Done when |
 |---|---|---|---|
-| REL-1 | Test matrix run end to end | ⬜ | All scenarios pass; screenshots saved |
+| REL-1 | Test matrix run end to end | ✅ | 21 scenarios in `docs/test-matrix.md`: 17 run live and passed, 4 reuse earlier evidence (`evidence/release/rel1-*`, Dec 1) |
 | REL-2 | README with architecture, setup, screenshots | ✅ | A stranger could run it from the README: README + `docs/deploy-your-own.md` (10 steps, checks, troubleshooting) |
 | REL-3 | Runbooks (poison replay, add staff key, redeploy) | ✅ | 4 runbooks in `docs/runbooks/`: poison replay, staff keys, redeploy + rollback, shutdown + startup. Each ends with a check |
-| REL-4 | Tag `v1.0.0` + GitHub Release | ⬜ | Release page exists |
+| REL-4 | Tag `v1.0.0` + GitHub Release | ✅ | Release page `v1.0.0` exists (Dec 1) |
 | REL-5 | Submit to professor | ⬜ | Submitted; feedback logged as issues |
 
 ## E10 · Stretch + final (S3)
