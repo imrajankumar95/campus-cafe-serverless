@@ -123,7 +123,7 @@ A Jira-style view of every step needed to finish the project. Update the **Statu
 | REL-2 | README with architecture, setup, screenshots | ✅ | A stranger could run it from the README: README + `docs/deploy-your-own.md` (10 steps, checks, troubleshooting) |
 | REL-3 | Runbooks (poison replay, add staff key, redeploy) | ✅ | 4 runbooks in `docs/runbooks/`: poison replay, staff keys, redeploy + rollback, shutdown + startup. Each ends with a check |
 | REL-4 | Tag `v1.0.0` + GitHub Release | ✅ | Release page `v1.0.0` exists (Dec 1) |
-| REL-5 | Submit to professor | ⬜ | Submitted; feedback logged as issues |
+| REL-5 | Submit to professor | 🔄 | Release + video links emailed Dec 7. Waiting for feedback; log it as issues |
 
 ## E10 · Stretch + final (S3)
 
@@ -134,7 +134,7 @@ A Jira-style view of every step needed to finish the project. Update the **Statu
 | STR-3 | DR redeploy to second region | ⏸ | Bicep deploys there; recovery time recorded |
 | STR-4 | Nightly cleanup timer | ⏸ | Orders > 30 days purged |
 | STR-5 | Rate limits | ⏸ | Too many orders → 429 |
-| STR-6 | Demo video | ⬜ | Recorded and submitted by Dec 12 |
+| STR-6 | Demo video | 🔄 | Recorded and submitted by Dec 12. Script: `docs/demo-script.md` |
 | STR-7 | Tear down Azure resources | ⬜ | Evidence saved first; RG deleted; cost stops |
 
 ---
