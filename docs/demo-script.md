@@ -1,29 +1,45 @@
 # Demo script: Campus Café v1.0.0
 
-Individual demo video for the GBC T465 Work Integrated Project (STR-6). Target length **9–10 minutes**. Record it in segments, then join them.
+Individual final video for the GBC T465 Work Integrated Project (STR-6).
 
-The video is built around **cloud concepts**: each segment names the concept, shows the Azure feature that delivers it, and proves it live.
+## What the professor asked for
 
-## Cloud concepts covered
+| Requirement | Where in this script |
+|---|---|
+| Your **face and voice** in the video | Webcam on the whole time (corner bubble), on full screen for intro and close |
+| **Demo** of the product | Part 3 |
+| Explain the **design** and **why** you made those decisions | Part 2 |
+| Show **all resources** built in Azure, explain **how each works and why** | Part 4 |
+| Upload the video **and documents** | [Documents to upload](#documents-to-upload) |
 
-| # | Cloud concept | Azure feature in this project | Segment |
-|---|---|---|---|
-| 1 | Service models (PaaS, serverless) + shared responsibility | Functions, Storage, Static Web Apps, Logic Apps, Communication Services (no VMs) | 1 |
-| 2 | Region choice / data residency | Everything in **Canada Central** | 1 |
-| 3 | Elasticity, scale to zero, pay per use | Functions **Flex Consumption** (0 → max 10 instances) | 2 |
-| 4 | Event-driven, loosely coupled design | Storage **Queue** `notify` between API and email worker | 2, 3 |
-| 5 | Managed integration (less custom code) | Function **bindings**, Logic App designer, ACS Email | 3 |
-| 6 | Data minimization + audit trail | Queue carries only the order ID; append-only status rows | 3, 4 |
-| 7 | Identity and access management, least privilege | **Managed identities** + **RBAC** roles scoped to the storage account / Function App | 5 |
-| 8 | Keyless / secret-free design | Storage shared-key access **Disabled**, OIDC from GitHub | 5, 8 |
-| 9 | Encryption in transit and at rest | HTTPS only, TLS 1.2; Storage encrypts at rest by default | 5 |
-| 10 | Network and app protection, defense in depth | CORS locked to the website, function keys per staff member, input validation | 5 |
-| 11 | Reliability: retries + dead-letter | 5 tries, then `notify-poison` queue + alert | 6 |
-| 12 | Backup and disaster recovery | LRS (3 copies), Bicep rebuild into an empty resource group, rollback runbook | 6 |
-| 13 | Monitoring and observability | App Insights, Log Analytics (KQL), workbook, 3 alerts | 7 |
-| 14 | Infrastructure as Code | **Bicep** `infra/main.bicep` | 8 |
-| 15 | DevOps: CI/CD + governance | GitHub Actions CI, OIDC deploy + smoke test, branch ruleset | 8 |
-| 16 | Cost management | **Budget** $20/month with 50/80/100% alerts, shutdown runbook | 9 |
+Target length **12–15 minutes**. Record in parts, then join them.
+
+## Recording setup
+
+**Tool: OBS Studio.** Set it up once (15 min), then do a 30-second test recording.
+
+**Settings** (File → Settings):
+- **Video:** Base and Output resolution **1920x1080**, FPS **30**.
+- **Output → Recording:** format **Fragmented MP4** (or MKV, then File → Remux Recordings → MP4). Either one keeps the file if OBS crashes; plain MP4 can be lost.
+- **Hotkeys:** set Start/Stop Recording and Pause Recording (e.g. F9 / F10) so you don't have to switch windows.
+
+**Scene 1: `Camera`** (Part 1 intro and Part 6 close)
+- Source: **Video Capture Device** → your webcam, full screen.
+
+**Scene 2: `Screen + camera`** (everything else)
+- Source: **Display Capture** → your main monitor.
+- Source: **Video Capture Device** → same webcam (right-click → Add existing), resized to a small box in the **bottom-right corner** so it doesn't cover portal menus on the left. Webcam must sit **above** Display Capture in the Sources list.
+
+**Audio**
+- Mic: Audio Mixer → ⚙ → Filters → add **Noise Suppression** (RNNoise).
+- Talk normally: the mic meter should peak in the yellow, never red.
+- Mute **Desktop Audio** so notification sounds don't get recorded.
+
+**Before you hit record**
+- Windows: turn on **Focus assist → Alarms only** so no pop-ups appear on Display Capture.
+- Close Teams, Outlook, WhatsApp and anything else that can pop up.
+- Good light on your face, quiet room.
+- Record **one file per part**. A mistake costs you one part, not the whole video. Switch scenes with a click in OBS (or a scene hotkey).
 
 ## Before recording (25 min)
 
@@ -40,169 +56,266 @@ clear
 ```
 
 **Browser tabs, in this order**
-1. README on GitHub (architecture diagram)
+1. Architecture diagram: `docs/design/Campus-Cafe-v5-high-level-architecture.svg` (or the README)
 2. Website (Static Web App)
 3. Test Gmail inbox
-4. Portal: storage account → Storage browser → table `orders`
-5. Portal: Logic App → Run history
-6. Portal: storage account → Access control (IAM) → Role assignments
-7. Portal: storage account → Queues
-8. Portal: Log Analytics → Logs (journey query pasted, ID left blank)
-9. GitHub → Actions
-10. Portal: Cost Management → Budgets
+4. Portal: resource group `rg-campus-cafe-prod` → resource list
+5. Portal: Log Analytics → Logs (journey query pasted, ID left blank)
+6. GitHub: repo → `infra/main.bicep`
+7. GitHub → Actions
+8. Portal: Cost Management → Budgets
 
 **Privacy check (the video is shared):**
 - Use the **test Gmail** only. Zoom the inbox so only the subject and body show.
-- Hide the subscription ID: close the *Overview* blades, don't open the account menu, and crop the scope line on the Budgets and IAM pages if it shows the ID.
-- Never press **Show value** on any key. Never show `echo $KEY`.
+- The subscription ID shows on Overview pages and IAM/Budget scope lines. Either don't open those parts, or blur them in editing.
+- Never press **Show value** on any key or connection string. Never show `echo $KEY`.
 - Hide the `email` column in the table view (Edit columns → untick).
 - Browser zoom **125%**, notifications off, bookmarks bar hidden.
 
-## Shot list and narration
+---
 
-Say the lines in your own words. **Show** is what's on screen. **Concept** is the idea to name out loud.
+## Part 1. Intro, on camera (0:00–0:45)
 
-### 1. Intro and architecture (0:00–1:00)
+**Show:** your face full screen (or large), then switch to the architecture diagram.
 
-**Concept:** PaaS + serverless, shared responsibility, region.
-**Show:** README → architecture diagram.
-
-> Hi, I'm Rajan from Group 6. This is Campus Café: event-driven, serverless order tracking on Azure. A student orders online and gets an email every time staff move the order forward.
+> Hi, I'm Rajan Kumar from Group 6, Cloud Computing at George Brown. My project is Campus Café: an event-driven, serverless order tracking system on Azure.
 >
-> There isn't a single virtual machine in this project. Everything is platform as a service or serverless: Static Web Apps for the website, Azure Functions for the API, Table and Queue Storage for data, a Logic App and Communication Services for email. That's the shared responsibility model at work: Microsoft runs and patches the servers, and I'm responsible for identity, data, configuration and code.
+> The problem: students order at the campus café and wait without knowing when their food is ready. With Campus Café, a student orders online and gets an email every time staff move the order forward: Accepted, Preparing, Ready.
 >
-> Everything runs in **Canada Central**, so student data stays in Canada.
+> In this video I'll explain the design and why I made each decision, demo the product, and then walk through every Azure resource I built: what it does, how it works, and why I chose it.
 
-Point at each box: Static Web App → Function App → table + queue → Logic App → Communication Services → inbox.
+---
 
-### 2. Customer places an order (1:00–2:00)
+## Part 2. Design and decisions (0:45–3:30)
 
-**Concept:** elasticity, scale to zero, pay per use, asynchronous design.
-**Show:** website → Menu → add 2 items → name `Demo`, test Gmail → **Place order**. Copy the ID.
+**Show:** architecture diagram. Point at each box as you name it.
 
-> I'm the customer. I pick a latte and a muffin, enter my name and email, and place the order.
->
-> The API runs on Functions Flex Consumption. When nobody orders, it scales to zero and costs nothing. At lunch rush it scales out automatically, up to 10 instances. I pay per execution, not per hour.
->
-> It answered in under a second with HTTP 202 and an order ID. It saved the order and dropped a message on a queue, but it didn't wait for the email.
+> Here's the flow. The website runs on **Static Web Apps**. It calls an API on **Azure Functions**. The API saves the order in **Table Storage** and puts a message on a **queue**. A **Logic App** reads the queue and sends the email through **Azure Communication Services**. Everything logs in with **managed identities**, is monitored with **Application Insights and Log Analytics**, is built with **Bicep**, and is deployed by **GitHub Actions**. Everything runs in **Canada Central**, so student data stays in Canada.
 
-### 3. Behind the scenes (2:00–3:15)
+Then explain the decisions. One sentence for **what**, one for **why**, one for **what I didn't pick**.
 
-**Concept:** event-driven, loose coupling, managed integration, data minimization.
-**Show:** table `orders` → filter PartitionKey = the ID → row `order`.
+| # | Decision | Why | Alternative I rejected |
+|---|---|---|---|
+| 1 | **Serverless / PaaS only**, no VMs | A café has rush hours and long quiet times. Serverless scales to zero and I pay only per request. Microsoft patches the servers. | VMs or AKS: always on, always billed, and I'd have to patch them |
+| 2 | **Let Azure do the work** (ADR-0001) | Bindings, Logic Apps and built-in retries replace custom code. Less code = fewer bugs, and the project shows cloud skills, not just Python | Writing everything in Python with the storage and email SDKs |
+| 3 | **Queue between API and email** (event-driven) | The customer gets an answer in under a second. If email is slow or down, ordering still works, and the message waits in the queue | API sends the email directly: slow, and one email failure breaks the order |
+| 4 | **Table Storage** for orders | Orders are simple key–value lookups by order ID. Table Storage costs cents | Azure SQL or Cosmos DB: more power than needed, more cost |
+| 5 | **Append-only status rows** (ADR-0002) | Output bindings can only insert, so every status change is a new row. That turned a limitation into a free audit trail | Updating one row: needs SDK code and loses history |
+| 6 | **Keyless: managed identity + RBAC** | No passwords or connection strings anywhere, so nothing to leak or rotate. Each identity gets only the roles it needs (least privilege) | Storage keys and connection strings in app settings |
+| 7 | **Bicep + GitHub Actions** | Infrastructure is repeatable and reviewed like code. Deploys use OIDC, so GitHub stores no Azure password | Clicking everything in the portal by hand every time |
+| 8 | **LRS storage + rebuild from Bicep** for recovery | Right cost for a student project; I proved I can rebuild the whole thing in an empty resource group | GZRS + second region: what I'd add in production, but costs more |
 
-> Here's the order in Table Storage. The function wrote it with an output binding, so there's no storage SDK code at all. Azure does the plumbing.
+> In short: managed services, no secrets, pay only when used, and everything rebuildable from code.
 
-**Show:** Logic App → Run history → newest run → green steps.
+---
 
-> The queue decouples the API from email. If email is slow or down, customers can still order. The Logic App picks up the message, reads the email address from the table and sends it through Communication Services. The queue message carries only the order ID, never personal data.
+## Part 3. Product demo (3:30–6:30)
+
+### 3a. Customer places an order
+
+**Show:** website → Menu → add a latte and a muffin → name `Demo`, test Gmail → **Place order**. Copy the ID.
+
+> I'm the customer. I pick a latte and a muffin, enter my name and email, and place the order. I get an order ID and the status Accepted, in under a second. The API returned HTTP 202: it saved the order and queued the email, but didn't wait for it.
 
 **Show:** Gmail → **Accepted** email.
 
-*Edit note: the Logic App polls every 3 minutes. Cut the wait, say "a moment later".*
+> A moment later, the confirmation email arrives.
 
-### 4. Staff move the order forward (3:15–4:45)
+*Edit note: the Logic App checks the queue every 3 minutes. Cut the wait.*
 
-**Concept:** protected API, audit trail.
+### 3b. Staff move the order forward
+
 **Show:** terminal. `ID=<order id>`
 
-> Now I'm staff. Staff updates go through a protected API. I've loaded my personal staff key into a variable so it never shows on screen.
+> Now I'm staff. Staff use a protected API that needs a personal function key. My key is loaded into a variable so it never appears on screen.
 
 ```bash
 curl -i -X PUT "$BASE/orders/$ID/status" -H "x-functions-key: $KEY" -H "Content-Type: application/json" -d '{"status":"Preparing"}'
 ```
 
-**Show:** `200` → website **Check status** → **Preparing**. Repeat with `"Ready"` → `200` → **Ready** → Gmail shows Preparing and Ready emails.
+**Show:** `200` → website → Track → paste ID → **Preparing**. Repeat with `"Ready"` → **Ready** → Gmail shows Preparing and Ready emails.
 
-**Show:** table → filter by ID → rows `order`, `status-2`, `status-3`.
+> The tracking page reads the table directly, so it's instant. The email follows through the queue.
 
-> Every status change adds a new row instead of overwriting. That gives a full audit trail of who moved the order and when.
-
-### 5. Security: identity, keyless, encryption, defense in depth (4:45–6:15)
-
-**Concept:** IAM + least privilege, keyless, encryption, layered protection.
-**Show:** storage account → Access control (IAM) → Role assignments.
-
-> Security starts with identity. The Function App logs in to storage with a **managed identity**, so there's no password anywhere. And it only gets the roles it needs: Blob, Queue and Table data roles on this one storage account. That's least privilege with Azure RBAC.
-
-**Show:** storage account → Configuration → *Allow storage account key access: Disabled*, *Minimum TLS 1.2*, *Secure transfer required*.
-
-> Because everything uses identity, I switched storage account keys off completely. There's no key to leak. Data is encrypted in transit with HTTPS and TLS 1.2, and Azure Storage encrypts it at rest by default.
+### 3c. Rules and security in action
 
 ```bash
 curl -i -X PUT "$BASE/orders/$ID/status" -H "Content-Type: application/json" -d '{"status":"Collected"}'
 ```
 **Show:** `401`.
-> No key, no access: 401. Each staff member gets their own key, so one person can be removed without affecting anyone else.
+> Without a key, staff updates are refused: 401.
 
 ```bash
 curl -i -X PUT "$BASE/orders/$ID/status" -H "x-functions-key: $KEY" -H "Content-Type: application/json" -d '{"status":"Preparing"}'
 ```
 **Show:** `409`.
-> Business rules are enforced on the server: status can only move forward, so going back returns 409. On top of that, CORS only lets our own website call the API, and every input is validated. That's defense in depth, several layers, not one.
+> Status can only move forward one step. Going back returns 409 Conflict. The rules live on the server, not in the browser.
 
-### 6. Reliability and disaster recovery (6:15–7:30)
+---
 
-**Concept:** retries + dead-letter, redundancy, backup and recovery.
-**Show:** storage account → Queues → `notify` and `notify-poison`.
+## Part 4. Every Azure resource: what, how, why (6:30–12:30)
 
-> What happens when something fails? If an email can't be sent, the Logic App retries 5 times. After that, the message moves to this poison queue, a dead-letter queue, so nothing is lost silently. An alert emails me, and a runbook shows how to replay it. I tested this: I forced a failure, the alert fired, and I replayed the message.
+**Show:** portal → resource group `rg-campus-cafe-prod` → resource list.
 
-**Show:** `infra/main.bicep` → storage `Standard_LRS` line, then `docs/runbooks/` folder.
+> Everything lives in one resource group, so I can monitor, secure and delete the whole project as one unit. Let me go through each resource.
 
-> For disaster recovery: storage keeps 3 copies of the data in the data centre with LRS. The whole infrastructure is code, so if the resource group is lost, I can rebuild it from Bicep. I tested that by deploying into an empty resource group and getting a working app. The code lives in GitHub, and a rollback runbook redeploys the last good version.
+Open each resource, show the one screen in **Show**, say the three lines.
+
+### Front end
+
+**1. Static Web App** (`mango-beach-…`)
+- **Show:** Overview → URL, then GitHub Actions deployment history.
+- **What / how:** hosts the website's HTML, CSS and JavaScript on a global network. Every merge to `main` redeploys it through GitHub Actions.
+- **Why:** free tier, HTTPS built in, no server to manage for a static site.
+
+### Compute
+
+**2. App Service plan** (`asp-campus-cafe-rk`, **Flex Consumption FC1**)
+- **Show:** Overview → plan type.
+- **What / how:** the hosting plan for the Function App. Flex Consumption scales from zero up to 10 instances (2 GB each) based on traffic.
+- **Why:** pay per execution, nothing when idle. It's Microsoft's current serverless plan for Functions.
+
+**3. Function App** (`func-campus-cafe-rk`, Python 3.12)
+- **Show:** Overview → Functions list (4 functions), then Settings → Environment variables (names only, never values) → CORS.
+- **What / how:** the API. 4 small HTTP functions: health, place order, get order, update status. **Bindings** write to the table and queue, so there's no storage code. App settings point to storage by URL plus managed identity: no connection strings. CORS allows only our website.
+- **Why:** serverless API with built-in security keys per function. `update_order_status` needs a function key; each staff member has their own (`staff-rajan`), so one person can be removed without affecting others.
+
+### Data and messaging
+
+**4. Storage account** (`stcampuscaferk`)
+- **Show:** Configuration → *Allow storage account key access: Disabled*, *Minimum TLS 1.2*, *Secure transfer required*, then Redundancy: **LRS**.
+- **What / how:** one account holding the table, the queues and the function's deployment package. HTTPS only, TLS 1.2, encrypted at rest by default. Shared keys are **off**, so the only way in is an identity with a role.
+- **Why:** cheapest durable storage for this size. LRS keeps 3 copies in one data centre.
+
+**5. Table `orders`**
+- **Show:** Storage browser → Tables → `orders` → filter PartitionKey = your order ID → rows `order`, `status-2`, `status-3`.
+- **What / how:** PartitionKey = order ID, so all rows for one order sit together and load in one fast query. Every status change adds a row.
+- **Why:** simple, cheap, and the extra rows are a full audit trail.
+
+**6. Queues `notify` and `notify-poison`**
+- **Show:** Storage browser → Queues → both queues.
+- **What / how:** the API drops `{orderId, status}` on `notify`. The Logic App picks it up. If sending fails 5 times, the message moves to `notify-poison`, a dead-letter queue, and an alert fires.
+- **Why:** decouples the API from email, and nothing is lost when something breaks. The message carries only the order ID, never personal data. Runbook 01 shows how to replay a poison message; I tested it.
+
+### Email
+
+**7. Logic App** (`logic-campus-cafe-notify-rk`, Consumption)
+- **Show:** Logic app designer (the steps), then Run history → newest green run → open it.
+- **What / how:** checks the queue every 3 minutes → parses the message → skips `Collected` → reads the email address from the table → sends the email through Communication Services → deletes the message. It logs in with its own **system-assigned managed identity**.
+- **Why:** a visual workflow with built-in retries and run history, instead of writing and maintaining email code.
+
+**8. Email Communication Service** + **Azure managed domain**
+- **Show:** Provision domains → the domain (Status: Verified).
+- **What / how:** owns the sending domain and the `DoNotReply` address, with SPF and DKIM set up by Azure.
+- **Why:** a verified sending domain with no DNS work and no third-party email account.
+
+**9. Communication Services** (`acs-campus-cafe-…`)
+- **Show:** Email → Domains → connected domain.
+- **What / how:** the service that actually sends the email, using the connected domain. The Logic App calls it with its managed identity.
+- **Why:** Azure-native email, keyless, no SendGrid API key to protect.
+
+### Identity and access
+
+**10. Managed identity** (`id-campus-cafe-rk`, user-assigned)
+- **Show:** storage account → Access control (IAM) → Role assignments (blur the scope line if it shows the subscription ID).
+- **What / how:** the Function App's identity. Roles on the storage account: **Storage Blob Data Owner** (deployment package), **Storage Queue Data Contributor** (send messages), **Storage Table Data Contributor** (read/write orders), plus **Monitoring Metrics Publisher** to send telemetry to App Insights without a key.
+- **Why:** least privilege. Each role matches one job, scoped to this one resource.
+
+**11. Logic App identity roles** (system-assigned)
+- **Show:** same IAM list → the Logic App's roles.
+- **What / how:** Queue Data Message Processor + Queue Data Reader (read and delete messages), Table Data Reader (read only), Message Sender on `notify-poison` only, and Communication and Email Service Owner on ACS.
+- **Why:** the email worker can read orders but never change them.
+
+**12. GitHub deploy identity** (`id-campus-cafe-github`)
+- **Show:** identity → Federated credentials.
+- **What / how:** GitHub Actions logs in with OIDC: Azure trusts tokens only from this repo's `main` branch. Its only role is Website Contributor on the Function App.
+- **Why:** no Azure password stored in GitHub, and even if the pipeline were abused, it can only deploy code to one app.
+
+### Monitoring
+
+**13. Log Analytics workspace** (`log-campus-cafe-rk`)
+- **Show:** Logs → run the journey query with your order ID.
+- **What / how:** the central log store, 30-day retention with a daily cap. One KQL query traces the order: function log → every Logic App step → succeeded.
+- **Why:** one place to troubleshoot the whole system. Logs carry the order ID, never the email.
+
+**14. Application Insights** (`appi-campus-cafe-rk`)
+- **Show:** Overview → requests and failures chart.
+- **What / how:** collects requests, failures and response times from the Function App, stored in the workspace above. The Function App sends it with its managed identity (Entra ID auth).
+- **Why:** see errors and slow calls without adding logging code.
+
+**15. Action group + 3 alert rules** (`ag-campus-cafe-rk`)
+- **Show:** Monitor → Alerts → Alert rules.
+- **What / how:** alerts on API server errors, failed Logic App runs, and messages in the poison queue. The action group emails me.
+- **Why:** I find out about problems before users do. I tested it: forced a failure, the alert fired, emailed me and resolved.
+
+**16. Workbook** (`Campus Cafe Ops`)
+- **Show:** open it briefly.
+- **What / how / why:** one dashboard with the key charts, so daily checks take a minute.
+
+### Governance and cost
+
+**17. Budget** (`budget-campus-cafe`)
+- **Show:** Cost Management → Budgets (blur scope line).
+- **What / how:** $20 per month, alerts at 50%, 80% and 100%, plus a forecast alert.
+- **Why:** cost control on a student subscription. Serverless keeps idle cost near zero, and the shutdown runbook turns off the Logic App and alerts between demos.
+
+---
+
+## Part 5. Infrastructure as Code and CI/CD (12:30–13:45)
+
+**Show:** GitHub → `infra/main.bicep`, scroll slowly.
+
+> The core infrastructure is one Bicep file: storage with its security settings, the identity and its roles, the Flex Function App, monitoring and alerts. Same file, same result, every time. I proved it by deploying into an empty resource group and getting a working app. That's also my disaster recovery plan: if the resource group is lost, I rebuild from code.
 >
-> For a real production system I'd go further: zone- or geo-redundant storage like GZRS and a second region. For a student project, LRS plus a tested rebuild was the right trade-off on cost.
+> The Logic App and the email services were built in the portal and documented step by step, because their connections need manual setup. ADR-0002 records that trade-off.
 
-### 7. Monitoring and observability (7:30–8:15)
+**Show:** GitHub → Actions → green CI run → green Deploy API run.
 
-**Concept:** logs, metrics, alerts, tracing one transaction.
-**Show:** Log Analytics → journey query with the ID → **Run**.
+> Every pull request must pass 21 unit tests and a Bicep build before it can merge, and nobody can push straight to main. Merging deploys the API with OIDC and then runs a smoke test against the live API.
 
-> Application Insights and Log Analytics collect logs from the Function App and the Logic App. One KQL query traces this order end to end: the function log, then every Logic App step, all succeeded. Logs carry the order ID, never the email address.
+---
 
-**Show:** Monitor → Alerts → alert rules (3).
+## Part 6. Close, on camera (13:45–14:30)
 
-> Three alerts email me: API server errors, failed email runs, and any message landing in the poison queue.
+**Show:** GitHub release `v1.0.0`, then your face full screen.
 
-### 8. Infrastructure as Code and DevOps (8:15–9:15)
+> Version 1.0.0 passed a 21-scenario test matrix, and the repo includes runbooks, decision records and a deploy-your-own guide.
+>
+> What I learned: design so that Azure does the work. Managed services, bindings and managed identities replaced custom code and secrets, and that made the system cheaper, safer and easier to run. If I took it to production, I'd add zone-redundant storage, a second region and API Management in front of the API.
+>
+> Thanks for watching.
 
-**Concept:** IaC, CI/CD, secret-free deployment, governance.
-**Show:** `infra/main.bicep` on GitHub (scroll briefly).
+---
 
-> The core infrastructure is one Bicep file: storage with its security settings, the managed identity and its roles, the Flex Function App, monitoring and alerts. It's repeatable: same file, same result, every time.
+## Documents to upload
 
-**Show:** GitHub → Actions → green CI run, then green Deploy API run.
+Upload these with the video (export Markdown to PDF from GitHub or VS Code if a PDF is needed):
 
-> Every pull request must pass 21 unit tests and a Bicep build before it can merge, and nobody can push straight to main. Merging deploys the API with OIDC: GitHub gets a short-lived token from Azure, so no Azure password is stored in GitHub. Then a smoke test checks the live API.
-
-### 9. Cost management (9:15–9:45)
-
-**Concept:** cost governance, pay per use.
-**Show:** Cost Management → Budgets → `budget-campus-cafe`. Crop the scope line.
-
-> Cost is part of the design. A $20 monthly budget alerts me at 50, 80 and 100 percent. Serverless means idle costs almost nothing, and the shutdown runbook turns off the email worker and alerts between demos. The whole project stayed well under budget.
-
-### 10. Close (9:45–10:15)
-
-**Show:** GitHub release `v1.0.0` page, then README.
-
-> Version 1.0.0 passed a 21-scenario test matrix. The repo has runbooks, decision records, and a deploy-your-own guide so anyone can rebuild it. The main lesson: let Azure do the work. Managed services, bindings and managed identities replace custom code and secrets, and that makes the system cheaper, safer and easier to run. Thanks for watching.
+| Document | File |
+|---|---|
+| Final proposal | `docs/design/Campus-Cafe-Proposal-Final.pdf` |
+| Architecture diagrams | `docs/design/Campus-Cafe-v5-*.svg` |
+| README (overview, setup) | `README.md` |
+| Design decisions | `docs/adr/0001-…`, `docs/adr/0002-…` |
+| Test results | `docs/test-matrix.md` |
+| Operations | `docs/runbooks/` |
+| Repo + release links | github.com/imrajankumar95/campus-cafe-serverless · release `v1.0.0` |
 
 ## After recording
 
 1. Shutdown ([runbook 04](runbooks/04-shutdown-startup.md)): Logic App off, alerts off, queues cleared.
-2. Edit: cut waits and mistakes. Add a caption with the concept name at the start of each segment (e.g. "Security: identity + least privilege").
-3. Watch it once at phone size: is every terminal line readable?
-4. Check every frame for keys, subscription ID, student ID, real email.
-5. Export 1080p MP4 → submit. Board: STR-6 ✅.
+2. Edit: OBS doesn't edit, so join the part files in **Clipchamp** (built into Windows): import all MP4s → drag onto the timeline in order → cut waits and mistakes. Add a caption at each part ("Part 4: Azure resources") and each resource name.
+3. Watch it once at phone size: is every terminal line readable? Is your face visible the whole time?
+4. Check every frame for keys, subscription ID, student ID, real email. Blur anything that slipped through.
+5. Export 1080p MP4 → upload with the documents. Board: STR-6 ✅.
 
 ## If something breaks on camera
 
 | Problem | Quick fix |
 |---|---|
-| Email doesn't arrive | Logic App disabled? Check Run history. Cut and re-record that segment |
+| Email doesn't arrive | Logic App disabled? Check Run history. Cut and re-record that part |
 | `401` where you expected `200` | `$KEY` is empty (new terminal). `read -s KEY` again |
 | First API call slow | Cold start. Wake the app before recording |
 | Tracking page still shows old status | Click **Check status** again (no auto refresh) |
-| IAM page shows the subscription ID | Crop in editing, or zoom into the role list only |
+| A page shows the subscription ID | Blur it in editing, or zoom into the part you need |
+| You lose your place | Pause, then restart the sentence. Cut it in editing |
